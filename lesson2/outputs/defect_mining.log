@@ -1,0 +1,871 @@
+2026-03-16 21:02:10,646 - __main__ - INFO - ======================================================================
+2026-03-16 21:02:10,646 - __main__ - INFO - PCB 缺陷自动标注系统 v2 — 单批次处理
+2026-03-16 21:02:10,646 - __main__ - INFO - 目标批次: 1
+2026-03-16 21:02:10,646 - __main__ - INFO - ======================================================================
+2026-03-16 21:02:10,647 - pcb_data.batch_loader - INFO - 加载批次 '1': 13 张图像
+2026-03-16 21:02:10,647 - pcb_data.batch_loader - INFO - 加载批次 '2': 8 张图像
+2026-03-16 21:02:10,647 - pcb_data.batch_loader - INFO - 发现 2 个批次目录
+2026-03-16 21:02:10,647 - __main__ - INFO - 批次: 1 | 图像数: 13 | 输出: outputs/1
+2026-03-16 21:02:10,647 - __main__ - INFO - 步骤 1/6: 加载数据
+2026-03-16 21:02:10,647 - pcb_data.dataset - INFO - 开始加载 13 张图像...
+2026-03-16 21:02:11,104 - pcb_data.dataset - INFO - 成功加载 13 张图像
+2026-03-16 21:02:11,104 - __main__ - INFO - 成功加载 13 张图像
+2026-03-16 21:02:11,104 - __main__ - INFO - 步骤 2/6: 预处理和对齐（方法: sift）
+2026-03-16 21:02:11,104 - preprocess.preprocessor - INFO - 开始预处理 13 张图像...
+2026-03-16 21:02:11,104 - preprocess.preprocessor - INFO - 步骤 1/3: 图像归一化
+2026-03-16 21:02:11,175 - preprocess.preprocessor - INFO - 步骤 2/3: CLAHE 增强
+2026-03-16 21:02:11,300 - preprocess.preprocessor - INFO - 步骤 3/3: 图像对齐
+2026-03-16 21:02:11,300 - preprocess.aligner - INFO - 使用第 0 张图像作为参考
+2026-03-16 21:02:19,839 - preprocess.aligner - INFO - 完成 13 张图像的对齐
+2026-03-16 21:02:19,839 - preprocess.preprocessor - INFO - 预处理完成
+2026-03-16 21:02:19,886 - __main__ - INFO - 参考图像已保存: outputs/1/reference_template.png
+2026-03-16 21:02:19,886 - __main__ - INFO - 步骤 3/6: 学习正常模式（spatial_patchcore_v2）
+2026-03-16 21:02:19,886 - __main__ - INFO - 特征缓存目录: outputs/1/features_cache
+2026-03-16 21:02:19,887 - models.spatial_patchcore_v2 - INFO - 特征缓存目录: outputs/1/features_cache
+2026-03-16 21:02:19,887 - models.spatial_patchcore_v2 - INFO - ✅ 启用分块处理: tile_size=448, overlap=64
+2026-03-16 21:02:21,509 - models.spatial_patchcore_v2 - INFO - 使用设备: cpu
+2026-03-16 21:02:21,755 - models.spatial_patchcore_v2 - INFO - ✅ ViT 模型加载成功: dino_vits16
+2026-03-16 21:02:21,755 - models.normal_model - INFO - ✅ 使用位置对齐 PatchCore（Memory Bank + KNN 检测）
+2026-03-16 21:02:21,755 - models.normal_model - INFO - 使用 13 张图像学习正常模式（方法: spatial_patchcore_v2）
+2026-03-16 21:02:21,755 - models.normal_model - INFO - 训练 ViT PatchCore 模型...
+2026-03-16 21:02:21,755 - models.spatial_patchcore_v2 - INFO - 🔍 构建位置对齐的 Memory Bank（13 张图像）...
+2026-03-16 21:02:21,755 - models.spatial_patchcore_v2 - INFO - 💾 特征缓存已启用，缓存目录: outputs/1/features_cache
+2026-03-16 21:02:21,772 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:02:22,425 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:02:23,066 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:02:23,700 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:02:24,325 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:02:24,956 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:02:25,634 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:02:26,260 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:02:26,856 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:02:27,095 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:02:27,095 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:02:27,214 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:02:28,352 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:02:28,975 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:02:29,600 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:02:30,222 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:02:30,834 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:02:31,452 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:02:32,064 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:02:32,664 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:02:33,269 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:02:33,520 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:02:33,520 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:02:33,643 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:02:34,790 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:02:35,414 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:02:36,140 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:02:36,755 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:02:37,379 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:02:38,000 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:02:38,605 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:02:39,224 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:02:39,835 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:02:40,084 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:02:40,084 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:02:40,205 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:02:41,344 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:02:41,970 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:02:42,595 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:02:43,213 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:02:43,820 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:02:44,439 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:02:45,055 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:02:45,670 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:02:46,278 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:02:46,519 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:02:46,519 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:02:46,641 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:02:47,783 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:02:48,411 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:02:49,034 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:02:49,709 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:02:50,335 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:02:50,954 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:02:51,578 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:02:52,198 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:02:52,825 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:02:53,072 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:02:53,072 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:02:53,193 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:02:54,326 - models.spatial_patchcore_v2 - INFO - 进度 5/13 (从缓存加载: 0, 新提取: 5)
+2026-03-16 21:02:54,343 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:02:54,985 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:02:55,624 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:02:56,261 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:02:56,881 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:02:57,509 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:02:58,111 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:02:58,723 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:02:59,339 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:02:59,581 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:02:59,581 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:02:59,703 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:03:00,852 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:03:01,475 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:03:02,100 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:03:02,714 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:03:03,319 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:03:03,923 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:03:04,534 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:03:05,133 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:03:05,891 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:03:06,133 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:03:06,134 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:03:06,255 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:03:07,403 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:03:08,029 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:03:08,644 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:03:09,264 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:03:09,864 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:03:10,464 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:03:11,119 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:03:11,722 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:03:12,322 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:03:12,565 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:03:12,565 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:03:12,685 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:03:13,834 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:03:14,465 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:03:15,080 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:03:15,690 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:03:16,304 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:03:16,915 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:03:17,523 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:03:18,124 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:03:18,720 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:03:18,971 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:03:18,971 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:03:19,095 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:03:20,242 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:03:20,860 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:03:21,473 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:03:22,084 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:03:22,742 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:03:23,344 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:03:23,953 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:03:24,563 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:03:25,163 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:03:25,415 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:03:25,416 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:03:25,540 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:03:26,776 - models.spatial_patchcore_v2 - INFO - 进度 10/13 (从缓存加载: 0, 新提取: 10)
+2026-03-16 21:03:26,808 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:03:27,439 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:03:28,033 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:03:28,641 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:03:29,239 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:03:29,828 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:03:30,431 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:03:31,024 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:03:31,653 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:03:31,904 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:03:31,904 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:03:32,026 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:03:33,268 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:03:33,901 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:03:34,535 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:03:35,230 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:03:35,960 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:03:36,585 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:03:37,194 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:03:37,798 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:03:38,433 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:03:38,673 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:03:38,673 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:03:38,794 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:03:39,932 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:03:40,553 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:03:41,153 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:03:41,759 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:03:42,364 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:03:42,967 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:03:43,562 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:03:44,159 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:03:44,758 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:03:44,998 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:03:44,998 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:03:45,118 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:03:46,247 - models.spatial_patchcore_v2 - INFO - ✅ 特征提取完成: 从缓存加载 0 张，新提取 13 张
+2026-03-16 21:03:46,247 - models.spatial_patchcore_v2 - INFO - 📍 构建空间对齐的 Memory Bank...
+2026-03-16 21:03:46,413 - models.spatial_patchcore_v2 - INFO - ✅ Memory Bank 构建完成: 26250 个位置
+2026-03-16 21:03:46,413 - models.spatial_patchcore_v2 - INFO -    每个位置有 13 个特征样本
+2026-03-16 21:03:46,413 - models.spatial_patchcore_v2 - INFO -    检测时将使用其中 12 个作为参考（排除待检测图像）
+2026-03-16 21:03:46,433 - models.normal_model - INFO - 正常模式学习完成
+2026-03-16 21:03:46,434 - __main__ - INFO - 步骤 4/6: 缺陷检测
+2026-03-16 21:03:46,448 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:03:47,063 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:03:47,670 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:03:48,292 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:03:48,910 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:03:49,519 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:03:50,133 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:03:50,752 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:03:51,368 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:03:51,613 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:03:51,614 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:03:51,738 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:03:52,325 - mining.defect_detector - INFO - 检测到 1 个缺陷区域
+2026-03-16 21:03:52,340 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:03:52,983 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:03:53,722 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:03:54,420 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:03:55,065 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:03:55,689 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:03:56,381 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:03:57,024 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:03:57,663 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:03:57,941 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:03:57,941 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:03:58,064 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:03:58,739 - mining.defect_detector - INFO - 检测到 52 个缺陷区域
+2026-03-16 21:03:58,755 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:03:59,457 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:04:00,075 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:04:00,650 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:04:01,303 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:04:01,897 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:04:02,502 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:04:03,079 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:04:03,649 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:04:03,880 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:04:03,881 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:04:04,001 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:04:04,549 - mining.defect_detector - INFO - 检测到 11 个缺陷区域
+2026-03-16 21:04:04,566 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:04:05,172 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:04:05,966 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:04:06,562 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:04:07,146 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:04:07,743 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:04:08,351 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:04:09,030 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:04:09,604 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:04:09,832 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:04:09,832 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:04:09,953 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:04:10,451 - mining.defect_detector - INFO - 检测到 12 个缺陷区域
+2026-03-16 21:04:10,466 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:04:11,033 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:04:11,637 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:04:12,254 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:04:12,863 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:04:13,465 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:04:14,065 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:04:14,639 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:04:15,226 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:04:15,503 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:04:15,503 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:04:15,622 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:04:16,172 - mining.defect_detector - INFO - 检测到 36 个缺陷区域
+2026-03-16 21:04:16,187 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:04:16,743 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:04:17,289 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:04:17,833 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:04:18,385 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:04:18,935 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:04:19,489 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:04:20,033 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:04:20,578 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:04:20,796 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:04:20,796 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:04:20,917 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:04:21,443 - mining.defect_detector - INFO - 检测到 28 个缺陷区域
+2026-03-16 21:04:21,457 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:04:22,006 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:04:22,549 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:04:23,101 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:04:23,652 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:04:24,206 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:04:24,756 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:04:25,358 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:04:25,907 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:04:26,126 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:04:26,126 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:04:26,245 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:04:26,761 - mining.defect_detector - INFO - 检测到 22 个缺陷区域
+2026-03-16 21:04:26,775 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:04:27,327 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:04:27,870 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:04:28,416 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:04:28,963 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:04:29,556 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:04:30,128 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:04:30,682 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:04:31,256 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:04:31,487 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:04:31,487 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:04:31,608 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:04:32,152 - mining.defect_detector - INFO - 检测到 35 个缺陷区域
+2026-03-16 21:04:32,167 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:04:32,737 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:04:33,279 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:04:33,867 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:04:34,408 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:04:34,953 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:04:35,498 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:04:36,193 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:04:36,735 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:04:36,952 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:04:36,952 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:04:37,071 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:04:37,644 - mining.defect_detector - INFO - 检测到 48 个缺陷区域
+2026-03-16 21:04:37,663 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:04:38,211 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:04:38,762 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:04:39,304 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:04:39,856 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:04:40,442 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:04:41,003 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:04:41,554 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:04:42,100 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:04:42,318 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:04:42,318 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:04:42,438 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:04:42,980 - mining.defect_detector - INFO - 检测到 32 个缺陷区域
+2026-03-16 21:04:42,981 - __main__ - INFO - 已处理 10/13 张图像
+2026-03-16 21:04:42,995 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:04:43,537 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:04:44,077 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:04:44,614 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:04:45,153 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:04:45,699 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:04:46,243 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:04:46,802 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:04:47,360 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:04:47,574 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:04:47,574 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:04:47,694 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:04:48,323 - mining.defect_detector - INFO - 检测到 51 个缺陷区域
+2026-03-16 21:04:48,337 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:04:48,866 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:04:49,398 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:04:49,929 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:04:50,461 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:04:51,038 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:04:51,568 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:04:52,099 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:04:52,637 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:04:52,851 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:04:52,851 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:04:52,972 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:04:53,492 - mining.defect_detector - INFO - 检测到 19 个缺陷区域
+2026-03-16 21:04:53,506 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:04:54,039 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:04:54,570 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:04:55,158 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:04:55,698 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:04:56,250 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:04:56,790 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:04:57,433 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:04:58,011 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:04:58,221 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:04:58,221 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:04:58,344 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:04:58,892 - mining.defect_detector - INFO - 检测到 24 个缺陷区域
+2026-03-16 21:04:58,893 - __main__ - INFO - 检测完成，共发现 371 个缺陷区域
+2026-03-16 21:04:58,893 - __main__ - INFO - 步骤 5/6: 生成伪标签
+2026-03-16 21:04:58,893 - mining.pseudo_label_generator - INFO - 开始为批次 '1' 生成伪标签...
+2026-03-16 21:05:01,643 - mining.pseudo_label_generator - INFO - JSON 格式伪标签已保存到: outputs/1/pseudo_labels.json
+2026-03-16 21:05:01,643 - mining.pseudo_label_generator - INFO - 伪标签生成完成: 371 个缺陷 / 13 张图像
+2026-03-16 21:05:01,643 - __main__ - INFO - 伪标签已保存到: outputs/1
+2026-03-16 21:05:01,643 - __main__ - INFO - 步骤 6/6: 生成可视化
+2026-03-16 21:05:03,038 - viz.visualizer - INFO - 已可视化 10/13 张图像
+2026-03-16 21:05:08,081 - viz.visualizer - INFO - 已保存 13 个对比网格图到 outputs/1/visualizations
+2026-03-16 21:05:08,083 - __main__ - INFO - 可视化结果已保存: outputs/1/visualizations
+2026-03-16 21:05:08,086 - __main__ - INFO - ======================================================================
+2026-03-16 21:05:08,086 - __main__ - INFO - 处理完成!
+2026-03-16 21:05:08,086 - __main__ - INFO -   批次 ID:          1
+2026-03-16 21:05:08,086 - __main__ - INFO -   处理图像数:       13
+2026-03-16 21:05:08,086 - __main__ - INFO -   检测缺陷数:       371
+2026-03-16 21:05:08,087 - __main__ - INFO -   平均缺陷/张:      28.54
+2026-03-16 21:05:08,087 - __main__ - INFO -   输出目录:         outputs/1
+2026-03-16 21:05:08,087 - __main__ - INFO - ======================================================================
+2026-03-16 21:06:22,783 - __main__ - INFO - ======================================================================
+2026-03-16 21:06:22,783 - __main__ - INFO - PCB 缺陷自动标注系统 v2 — 单批次处理
+2026-03-16 21:06:22,783 - __main__ - INFO - 目标批次: 1
+2026-03-16 21:06:22,783 - __main__ - INFO - ======================================================================
+2026-03-16 21:06:22,783 - pcb_data.batch_loader - INFO - 加载批次 '1': 13 张图像
+2026-03-16 21:06:22,783 - pcb_data.batch_loader - INFO - 加载批次 '2': 8 张图像
+2026-03-16 21:06:22,783 - pcb_data.batch_loader - INFO - 发现 2 个批次目录
+2026-03-16 21:06:22,783 - __main__ - INFO - 批次: 1 | 图像数: 13 | 输出: outputs/1
+2026-03-16 21:06:22,783 - __main__ - INFO - 步骤 1/6: 加载数据
+2026-03-16 21:06:22,783 - pcb_data.dataset - INFO - 开始加载 13 张图像...
+2026-03-16 21:06:23,213 - pcb_data.dataset - INFO - 成功加载 13 张图像
+2026-03-16 21:06:23,213 - __main__ - INFO - 成功加载 13 张图像
+2026-03-16 21:06:23,213 - __main__ - INFO - 步骤 2/6: 预处理和对齐（方法: sift）
+2026-03-16 21:06:23,213 - preprocess.preprocessor - INFO - 开始预处理 13 张图像...
+2026-03-16 21:06:23,213 - preprocess.preprocessor - INFO - 步骤 1/3: 图像归一化
+2026-03-16 21:06:23,263 - preprocess.preprocessor - INFO - 步骤 2/3: CLAHE 增强
+2026-03-16 21:06:23,367 - preprocess.preprocessor - INFO - 步骤 3/3: 图像对齐
+2026-03-16 21:06:23,368 - preprocess.aligner - INFO - 使用第 0 张图像作为参考
+2026-03-16 21:06:31,283 - preprocess.aligner - INFO - 完成 13 张图像的对齐
+2026-03-16 21:06:31,283 - preprocess.preprocessor - INFO - 预处理完成
+2026-03-16 21:06:31,329 - __main__ - INFO - 参考图像已保存: outputs/1/reference_template.png
+2026-03-16 21:06:31,330 - __main__ - INFO - 步骤 3/6: 学习正常模式（spatial_patchcore_v2）
+2026-03-16 21:06:31,330 - __main__ - INFO - 特征缓存目录: outputs/1/features_cache
+2026-03-16 21:06:31,330 - models.spatial_patchcore_v2 - INFO - 特征缓存目录: outputs/1/features_cache
+2026-03-16 21:06:31,330 - models.spatial_patchcore_v2 - INFO - ✅ 启用分块处理: tile_size=448, overlap=64
+2026-03-16 21:06:32,588 - models.spatial_patchcore_v2 - INFO - 使用设备: cpu
+2026-03-16 21:06:32,799 - models.spatial_patchcore_v2 - INFO - ✅ ViT 模型加载成功: dino_vits16
+2026-03-16 21:06:32,799 - models.normal_model - INFO - ✅ 使用位置对齐 PatchCore（Memory Bank + KNN 检测）
+2026-03-16 21:06:32,799 - models.normal_model - INFO - 使用 13 张图像学习正常模式（方法: spatial_patchcore_v2）
+2026-03-16 21:06:32,799 - models.normal_model - INFO - 训练 ViT PatchCore 模型...
+2026-03-16 21:06:32,799 - models.spatial_patchcore_v2 - INFO - 🔍 构建位置对齐的 Memory Bank（13 张图像）...
+2026-03-16 21:06:32,799 - models.spatial_patchcore_v2 - INFO - 💾 特征缓存已启用，缓存目录: outputs/1/features_cache
+2026-03-16 21:06:33,642 - models.spatial_patchcore_v2 - INFO - 进度 5/13 (从缓存加载: 5, 新提取: 0)
+2026-03-16 21:06:34,464 - models.spatial_patchcore_v2 - INFO - 进度 10/13 (从缓存加载: 10, 新提取: 0)
+2026-03-16 21:06:34,983 - models.spatial_patchcore_v2 - INFO - ✅ 特征提取完成: 从缓存加载 13 张，新提取 0 张
+2026-03-16 21:06:34,983 - models.spatial_patchcore_v2 - INFO - 📍 构建空间对齐的 Memory Bank...
+2026-03-16 21:06:35,144 - models.spatial_patchcore_v2 - INFO - ✅ Memory Bank 构建完成: 26250 个位置
+2026-03-16 21:06:35,145 - models.spatial_patchcore_v2 - INFO -    每个位置有 13 个特征样本
+2026-03-16 21:06:35,145 - models.spatial_patchcore_v2 - INFO -    检测时将使用其中 12 个作为参考（排除待检测图像）
+2026-03-16 21:06:35,156 - models.normal_model - INFO - 正常模式学习完成
+2026-03-16 21:06:35,156 - __main__ - INFO - 步骤 4/6: 缺陷检测
+2026-03-16 21:06:35,169 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:06:35,819 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:06:36,385 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:06:36,920 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:06:37,447 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:06:37,955 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:06:38,494 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:06:39,024 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:06:39,546 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:06:39,813 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:06:39,813 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:06:39,927 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:06:40,374 - mining.defect_detector - INFO - 检测到 1 个缺陷区域
+2026-03-16 21:06:40,388 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:06:40,947 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:06:41,542 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:06:42,180 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:06:42,753 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:06:43,480 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:06:44,032 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:06:44,624 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:06:45,206 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:06:45,459 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:06:45,459 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:06:45,584 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:06:46,163 - mining.defect_detector - INFO - 检测到 52 个缺陷区域
+2026-03-16 21:06:46,176 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:06:46,829 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:06:47,415 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:06:47,944 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:06:48,446 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:06:48,941 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:06:49,472 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:06:49,955 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:06:50,551 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:06:50,770 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:06:50,770 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:06:50,922 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:06:51,399 - mining.defect_detector - INFO - 检测到 11 个缺陷区域
+2026-03-16 21:06:51,412 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:06:51,915 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:06:52,416 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:06:52,920 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:06:53,421 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:06:53,919 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:06:54,417 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:06:54,919 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:06:55,416 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:06:55,618 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:06:55,618 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:06:55,732 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:06:56,196 - mining.defect_detector - INFO - 检测到 12 个缺陷区域
+2026-03-16 21:06:56,209 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:06:56,713 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:06:57,203 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:06:57,700 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:06:58,193 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:06:58,730 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:06:59,219 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:06:59,708 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:07:00,205 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:07:00,403 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:07:00,404 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:07:00,519 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:07:01,037 - mining.defect_detector - INFO - 检测到 36 个缺陷区域
+2026-03-16 21:07:01,051 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:07:01,650 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:07:02,145 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:07:02,804 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:07:03,365 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:07:03,859 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:07:04,344 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:07:04,828 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:07:05,305 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:07:05,498 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:07:05,499 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:07:05,611 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:07:06,105 - mining.defect_detector - INFO - 检测到 28 个缺陷区域
+2026-03-16 21:07:06,118 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:07:06,601 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:07:07,081 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:07:07,569 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:07:08,048 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:07:08,530 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:07:09,019 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:07:09,575 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:07:10,068 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:07:10,262 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:07:10,262 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:07:10,375 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:07:10,864 - mining.defect_detector - INFO - 检测到 22 个缺陷区域
+2026-03-16 21:07:10,884 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:07:11,433 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:07:11,897 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:07:12,363 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:07:12,835 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:07:13,296 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:07:13,767 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:07:14,242 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:07:14,749 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:07:14,948 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:07:14,948 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:07:15,065 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:07:15,593 - mining.defect_detector - INFO - 检测到 35 个缺陷区域
+2026-03-16 21:07:15,607 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:07:16,118 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:07:16,645 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:07:17,215 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:07:17,726 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:07:18,236 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:07:18,699 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:07:19,154 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:07:19,622 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:07:19,826 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:07:19,826 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:07:19,940 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:07:20,469 - mining.defect_detector - INFO - 检测到 48 个缺陷区域
+2026-03-16 21:07:20,483 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:07:20,947 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:07:21,449 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:07:21,926 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:07:22,423 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:07:22,889 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:07:23,350 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:07:23,876 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:07:24,394 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:07:24,605 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:07:24,605 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:07:24,720 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:07:25,243 - mining.defect_detector - INFO - 检测到 32 个缺陷区域
+2026-03-16 21:07:25,244 - __main__ - INFO - 已处理 10/13 张图像
+2026-03-16 21:07:25,257 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:07:25,716 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:07:26,265 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:07:26,739 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:07:27,230 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:07:27,712 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:07:28,228 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:07:28,685 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:07:29,207 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:07:29,411 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:07:29,411 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:07:29,526 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:07:30,103 - mining.defect_detector - INFO - 检测到 51 个缺陷区域
+2026-03-16 21:07:30,116 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:07:30,677 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:07:31,247 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:07:31,752 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:07:32,249 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:07:32,779 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:07:33,298 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:07:33,821 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:07:34,314 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:07:34,497 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:07:34,497 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:07:34,611 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:07:35,102 - mining.defect_detector - INFO - 检测到 19 个缺陷区域
+2026-03-16 21:07:35,117 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:07:35,612 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:07:36,066 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:07:36,523 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:07:36,975 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:07:37,431 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:07:37,942 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:07:38,400 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:07:38,853 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:07:39,036 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:07:39,036 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:07:39,150 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:07:39,651 - mining.defect_detector - INFO - 检测到 24 个缺陷区域
+2026-03-16 21:07:39,651 - __main__ - INFO - 检测完成，共发现 371 个缺陷区域
+2026-03-16 21:07:39,651 - __main__ - INFO - 步骤 5/6: 生成伪标签
+2026-03-16 21:07:39,651 - mining.pseudo_label_generator - INFO - 开始为批次 '1' 生成伪标签...
+2026-03-16 21:07:42,111 - mining.pseudo_label_generator - INFO - JSON 格式伪标签已保存到: outputs/1/pseudo_labels.json
+2026-03-16 21:07:42,111 - mining.pseudo_label_generator - INFO - 伪标签生成完成: 371 个缺陷 / 13 张图像
+2026-03-16 21:07:42,111 - __main__ - INFO - 伪标签已保存到: outputs/1
+2026-03-16 21:07:42,111 - __main__ - INFO - 步骤 6/6: 生成可视化
+2026-03-16 21:07:43,339 - viz.visualizer - INFO - 已可视化 10/13 张图像
+2026-03-16 21:07:47,896 - viz.visualizer - INFO - 已保存 13 个对比网格图到 outputs/1/visualizations
+2026-03-16 21:07:47,898 - __main__ - INFO - 可视化结果已保存: outputs/1/visualizations
+2026-03-16 21:07:47,901 - __main__ - INFO - ======================================================================
+2026-03-16 21:07:47,901 - __main__ - INFO - 处理完成!
+2026-03-16 21:07:47,901 - __main__ - INFO -   批次 ID:          1
+2026-03-16 21:07:47,901 - __main__ - INFO -   处理图像数:       13
+2026-03-16 21:07:47,901 - __main__ - INFO -   检测缺陷数:       371
+2026-03-16 21:07:47,901 - __main__ - INFO -   平均缺陷/张:      28.54
+2026-03-16 21:07:47,901 - __main__ - INFO -   输出目录:         outputs/1
+2026-03-16 21:07:47,901 - __main__ - INFO - ======================================================================
+2026-03-16 21:08:15,504 - __main__ - INFO - ======================================================================
+2026-03-16 21:08:15,505 - __main__ - INFO - PCB 缺陷自动标注系统 v2 — 单批次处理
+2026-03-16 21:08:15,505 - __main__ - INFO - 目标批次: 2
+2026-03-16 21:08:15,505 - __main__ - INFO - ======================================================================
+2026-03-16 21:08:15,505 - pcb_data.batch_loader - INFO - 加载批次 '1': 13 张图像
+2026-03-16 21:08:15,505 - pcb_data.batch_loader - INFO - 加载批次 '2': 8 张图像
+2026-03-16 21:08:15,505 - pcb_data.batch_loader - INFO - 发现 2 个批次目录
+2026-03-16 21:08:15,505 - __main__ - INFO - 批次: 2 | 图像数: 8 | 输出: outputs/2
+2026-03-16 21:08:15,505 - __main__ - INFO - 步骤 1/6: 加载数据
+2026-03-16 21:08:15,505 - pcb_data.dataset - INFO - 开始加载 8 张图像...
+2026-03-16 21:08:15,785 - pcb_data.dataset - INFO - 成功加载 8 张图像
+2026-03-16 21:08:15,785 - __main__ - INFO - 成功加载 8 张图像
+2026-03-16 21:08:15,785 - __main__ - INFO - 步骤 2/6: 预处理和对齐（方法: sift）
+2026-03-16 21:08:15,785 - preprocess.preprocessor - INFO - 开始预处理 8 张图像...
+2026-03-16 21:08:15,785 - preprocess.preprocessor - INFO - 步骤 1/3: 图像归一化
+2026-03-16 21:08:15,853 - preprocess.preprocessor - INFO - 步骤 2/3: CLAHE 增强
+2026-03-16 21:08:15,940 - preprocess.preprocessor - INFO - 步骤 3/3: 图像对齐
+2026-03-16 21:08:15,940 - preprocess.aligner - INFO - 使用第 0 张图像作为参考
+2026-03-16 21:08:20,778 - preprocess.aligner - INFO - 完成 8 张图像的对齐
+2026-03-16 21:08:20,778 - preprocess.preprocessor - INFO - 预处理完成
+2026-03-16 21:08:20,824 - __main__ - INFO - 参考图像已保存: outputs/2/reference_template.png
+2026-03-16 21:08:20,824 - __main__ - INFO - 步骤 3/6: 学习正常模式（spatial_patchcore_v2）
+2026-03-16 21:08:20,824 - __main__ - INFO - 特征缓存目录: outputs/2/features_cache
+2026-03-16 21:08:20,824 - models.spatial_patchcore_v2 - INFO - 特征缓存目录: outputs/2/features_cache
+2026-03-16 21:08:20,824 - models.spatial_patchcore_v2 - INFO - ✅ 启用分块处理: tile_size=448, overlap=64
+2026-03-16 21:08:22,176 - models.spatial_patchcore_v2 - INFO - 使用设备: cpu
+2026-03-16 21:08:22,372 - models.spatial_patchcore_v2 - INFO - ✅ ViT 模型加载成功: dino_vits16
+2026-03-16 21:08:22,373 - models.normal_model - INFO - ✅ 使用位置对齐 PatchCore（Memory Bank + KNN 检测）
+2026-03-16 21:08:22,373 - models.normal_model - INFO - 使用 8 张图像学习正常模式（方法: spatial_patchcore_v2）
+2026-03-16 21:08:22,373 - models.normal_model - INFO - 训练 ViT PatchCore 模型...
+2026-03-16 21:08:22,373 - models.spatial_patchcore_v2 - INFO - 🔍 构建位置对齐的 Memory Bank（8 张图像）...
+2026-03-16 21:08:22,373 - models.spatial_patchcore_v2 - INFO - 💾 特征缓存已启用，缓存目录: outputs/2/features_cache
+2026-03-16 21:08:22,385 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:08:22,909 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:08:23,511 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:08:24,089 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:08:24,656 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:08:25,158 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:08:25,705 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:08:26,255 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:08:26,816 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:08:27,041 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:08:27,042 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:08:27,161 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:08:28,323 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:08:28,932 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:08:29,452 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:08:29,967 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:08:30,604 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:08:31,126 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:08:31,683 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:08:32,186 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:08:32,705 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:08:32,971 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:08:32,971 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:08:33,090 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:08:34,222 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:08:34,809 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:08:35,356 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:08:35,874 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:08:36,459 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:08:36,980 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:08:37,538 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:08:38,079 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:08:38,603 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:08:38,810 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:08:38,810 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:08:38,925 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:08:40,105 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:08:40,703 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:08:41,243 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:08:41,764 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:08:42,283 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:08:42,836 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:08:43,351 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:08:43,858 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:08:44,369 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:08:44,639 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:08:44,640 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:08:44,755 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:08:45,874 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:08:46,411 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:08:46,967 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:08:47,686 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:08:48,238 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:08:48,807 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:08:49,312 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:08:49,816 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:08:50,397 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:08:50,602 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:08:50,602 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:08:50,718 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:08:51,829 - models.spatial_patchcore_v2 - INFO - 进度 5/8 (从缓存加载: 0, 新提取: 5)
+2026-03-16 21:08:51,842 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:08:52,442 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:08:53,012 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:08:53,589 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:08:54,147 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:08:54,736 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:08:55,244 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:08:55,766 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:08:56,279 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:08:56,500 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:08:56,500 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:08:56,621 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:08:57,789 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:08:58,346 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:08:58,938 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:08:59,469 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:08:59,987 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:09:00,524 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:09:01,088 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:09:01,631 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:09:02,134 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:09:02,388 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:09:02,388 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:09:02,505 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:09:03,642 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:09:04,217 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:09:04,858 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:09:05,441 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:09:06,001 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:09:06,573 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:09:07,190 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:09:07,746 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:09:08,295 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:09:08,503 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:09:08,503 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:09:08,624 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:09:09,784 - models.spatial_patchcore_v2 - INFO - ✅ 特征提取完成: 从缓存加载 0 张，新提取 8 张
+2026-03-16 21:09:09,784 - models.spatial_patchcore_v2 - INFO - 📍 构建空间对齐的 Memory Bank...
+2026-03-16 21:09:09,882 - models.spatial_patchcore_v2 - INFO - ✅ Memory Bank 构建完成: 26250 个位置
+2026-03-16 21:09:09,882 - models.spatial_patchcore_v2 - INFO -    每个位置有 8 个特征样本
+2026-03-16 21:09:09,882 - models.spatial_patchcore_v2 - INFO -    检测时将使用其中 7 个作为参考（排除待检测图像）
+2026-03-16 21:09:09,893 - models.normal_model - INFO - 正常模式学习完成
+2026-03-16 21:09:09,893 - __main__ - INFO - 步骤 4/6: 缺陷检测
+2026-03-16 21:09:09,906 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:09:10,485 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:09:11,048 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:09:11,725 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:09:12,247 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:09:12,761 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:09:13,312 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:09:13,876 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:09:14,387 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:09:14,593 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:09:14,594 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:09:14,708 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:09:15,162 - mining.defect_detector - INFO - 检测到 14 个缺陷区域
+2026-03-16 21:09:15,174 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:09:15,688 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:09:16,195 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:09:16,695 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:09:17,201 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:09:17,701 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:09:18,210 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:09:18,716 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:09:19,218 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:09:19,418 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:09:19,418 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:09:19,534 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:09:19,979 - mining.defect_detector - INFO - 检测到 7 个缺陷区域
+2026-03-16 21:09:19,992 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:09:20,528 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:09:21,062 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:09:21,566 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:09:22,115 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:09:22,632 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:09:23,153 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:09:23,700 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:09:24,228 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:09:24,439 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:09:24,440 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:09:24,554 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:09:25,028 - mining.defect_detector - INFO - 检测到 24 个缺陷区域
+2026-03-16 21:09:25,040 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:09:25,603 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:09:26,161 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:09:26,667 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:09:27,168 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:09:27,668 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:09:28,173 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:09:28,675 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:09:29,174 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:09:29,371 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:09:29,372 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:09:29,486 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:09:29,998 - mining.defect_detector - INFO - 检测到 29 个缺陷区域
+2026-03-16 21:09:30,011 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:09:30,515 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:09:31,008 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:09:31,509 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:09:32,002 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:09:32,495 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:09:32,985 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:09:33,482 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:09:33,969 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:09:34,164 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:09:34,164 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:09:34,279 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:09:34,741 - mining.defect_detector - INFO - 检测到 22 个缺陷区域
+2026-03-16 21:09:34,755 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:09:35,316 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:09:35,921 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:09:36,462 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:09:37,071 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:09:37,650 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:09:38,225 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:09:38,787 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:09:39,336 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:09:39,557 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:09:39,557 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:09:39,678 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:09:40,159 - mining.defect_detector - INFO - 检测到 19 个缺陷区域
+2026-03-16 21:09:40,173 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:09:40,765 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:09:41,337 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:09:41,930 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:09:42,546 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:09:43,110 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:09:43,678 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:09:44,293 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:09:44,862 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:09:45,083 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:09:45,083 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:09:45,208 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:09:45,682 - mining.defect_detector - INFO - 检测到 17 个缺陷区域
+2026-03-16 21:09:45,696 - models.spatial_patchcore_v2 - INFO - 🔲 分块处理 2048×2448 图像: 6×7 = 42 个块
+2026-03-16 21:09:46,247 - models.spatial_patchcore_v2 - INFO -   已处理 5/42 个块
+2026-03-16 21:09:46,795 - models.spatial_patchcore_v2 - INFO -   已处理 10/42 个块
+2026-03-16 21:09:47,341 - models.spatial_patchcore_v2 - INFO -   已处理 15/42 个块
+2026-03-16 21:09:47,895 - models.spatial_patchcore_v2 - INFO -   已处理 20/42 个块
+2026-03-16 21:09:48,445 - models.spatial_patchcore_v2 - INFO -   已处理 25/42 个块
+2026-03-16 21:09:48,996 - models.spatial_patchcore_v2 - INFO -   已处理 30/42 个块
+2026-03-16 21:09:49,540 - models.spatial_patchcore_v2 - INFO -   已处理 35/42 个块
+2026-03-16 21:09:50,086 - models.spatial_patchcore_v2 - INFO -   已处理 40/42 个块
+2026-03-16 21:09:50,306 - models.spatial_patchcore_v2 - INFO -   已处理 42/42 个块
+2026-03-16 21:09:50,306 - models.spatial_patchcore_v2 - INFO - 🔗 合并特征（26250 个位置）...
+2026-03-16 21:09:50,426 - models.spatial_patchcore_v2 - INFO - ✅ 分块特征提取完成: 26250 个 patch
+2026-03-16 21:09:50,885 - mining.defect_detector - INFO - 检测到 9 个缺陷区域
+2026-03-16 21:09:50,885 - __main__ - INFO - 检测完成，共发现 141 个缺陷区域
+2026-03-16 21:09:50,885 - __main__ - INFO - 步骤 5/6: 生成伪标签
+2026-03-16 21:09:50,885 - mining.pseudo_label_generator - INFO - 开始为批次 '2' 生成伪标签...
+2026-03-16 21:09:52,041 - mining.pseudo_label_generator - INFO - JSON 格式伪标签已保存到: outputs/2/pseudo_labels.json
+2026-03-16 21:09:52,041 - mining.pseudo_label_generator - INFO - 伪标签生成完成: 141 个缺陷 / 8 张图像
+2026-03-16 21:09:52,041 - __main__ - INFO - 伪标签已保存到: outputs/2
+2026-03-16 21:09:52,041 - __main__ - INFO - 步骤 6/6: 生成可视化
+2026-03-16 21:09:55,882 - viz.visualizer - INFO - 已保存 8 个对比网格图到 outputs/2/visualizations
+2026-03-16 21:09:55,883 - __main__ - INFO - 可视化结果已保存: outputs/2/visualizations
+2026-03-16 21:09:55,885 - __main__ - INFO - ======================================================================
+2026-03-16 21:09:55,885 - __main__ - INFO - 处理完成!
+2026-03-16 21:09:55,885 - __main__ - INFO -   批次 ID:          2
+2026-03-16 21:09:55,885 - __main__ - INFO -   处理图像数:       8
+2026-03-16 21:09:55,885 - __main__ - INFO -   检测缺陷数:       141
+2026-03-16 21:09:55,885 - __main__ - INFO -   平均缺陷/张:      17.62
+2026-03-16 21:09:55,885 - __main__ - INFO -   输出目录:         outputs/2
+2026-03-16 21:09:55,885 - __main__ - INFO - ======================================================================
